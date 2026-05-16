@@ -163,6 +163,7 @@ export default function Home() {
 
         <div className="flex items-center gap-4 rounded-xl bg-black/45 px-4 py-2 backdrop-blur-sm">
           <span className="font-semibold">Score: {score}</span>
+          <span className="text-sm text-zinc-300">Speed: {Math.max(75, 140 - Math.floor(score / 3) * 5)}ms</span>
           {gameOver ? <span className="text-amber-300">Game Over</span> : null}
         </div>
 
@@ -195,6 +196,14 @@ export default function Home() {
             Press any movement key to begin
           </p>
         ) : null}
+
+        <button
+          type="button"
+          onClick={reset}
+          className="rounded-full border border-white/30 bg-black/40 px-4 py-2 text-sm font-semibold transition hover:bg-black/60"
+        >
+          {gameOver ? "Play again" : "Reset"}
+        </button>
       </main>
     </div>
   );
